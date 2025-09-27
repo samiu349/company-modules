@@ -1,0 +1,51 @@
+<odoo>
+    <!-- Paperformat Clone -->
+    <record id="paperformat_sale_clone" model="report.paperformat">
+        <field name="name">Sale Order Clone A4</field>
+        <field name="format">A4</field>
+        <field name="margin_top">15</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">12</field>
+        <field name="margin_right">12</field>
+        <field name="orientation">Portrait</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <!-- Report Action Clone -->
+    <record id="action_report_saleorder_clone" model="ir.actions.report">
+        <field name="name">Pro-Forma Invoice</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sale_report.report_saleorder_clone_document</field>
+        <field name="report_file">sale_report.report_saleorder_clone_document</field>
+        <field name="paperformat_id" ref="paperformat_sale_clone"/>
+        <field name="print_report_name">"Order - %s" % (object.name)</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Paperformat Quotation/Order -->
+    <record id="paperformat_sale_quotation_order" model="report.paperformat">
+        <field name="name">Quotation/Order A4</field>
+        <field name="format">A4</field>
+        <field name="margin_top">15</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">12</field>
+        <field name="margin_right">12</field>
+        <field name="orientation">Portrait</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <!-- Report Action Quotation/Order -->
+    <record id="action_report_sale_quotation_order" model="ir.actions.report">
+        <field name="name">Quotation / Order Report</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sale_report.report_sale_quotation_order_document</field>
+        <field name="report_file">sale_report.report_sale_quotation_order_document</field>
+        <field name="paperformat_id" ref="paperformat_sale_quotation_order"/>
+        <field name="print_report_name">"Quotation-Order-%s" % (object.name)</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

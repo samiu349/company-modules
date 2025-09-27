@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="sale_reports_baykee.sale_person_wise_sale_temp">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <div class="header" style="border-bottom:1px solid black;font-size:11px;">
+                        <div class="row">
+                            <div class="col-5 text-left">
+                                <img t-if="company_id.logo" t-att-src="image_data_uri(company_id.logo)"
+                                     style="height:100px;width:250px;margin-bottom:15px"/>
+                            </div>
+                            <div class="col-7 text-right">
+                                <br/>
+                                <h3 t-if="company_id">
+                                    <t t-esc="company_id.name"/>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="article" style="font-size:11px;"
+                         t-att-data-oe-model="o and o._name"
+                         t-att-data-oe-id="o and o.id"
+                         t-att-data-oe-lang="o and o.env.context.get('lang')">
+
+                        <div class="row">
+                            <div class="col-12 text-center">
+                                <h3 t-if="o.report_type == 'sale_person'">Sale Person Wise Sale Report</h3>
+                                <h3 t-if="o.report_type == 'sale_team'">Sale Team Wise Sale Report</h3>
+                                <h3 t-if="o.report_type == 'sale_division'">Sale Division Wise Sale Report</h3>
+                                <h3 t-if="o.report_type == 'sale_project'">Sale Project Wise Sale Report</h3>
+                                <br/>
+                            </div>
+                        </div>
+
+                        <!-- yahan fix kiya -->
+                        <t t-foreach="dat" t-as="data_line">
+                            <t t-if="o.report_type in ['sale_person','sale_team','sale_division']">
+                                <!-- tumhara pehla table -->
+                                <!-- ... -->
+                            </t>
+                            <t t-elif="o.report_type == 'sale_project'">
+                                <!-- tumhara dusra table -->
+                                <!-- ... -->
+                            </t>
+                        </t>
+                    </div>
+
+                    <div class="footer" style="font-size:11px;border-top:1px solid black;">
+                        <div class="row">
+                            <div class="col-5 text-left">
+                                <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d-%m-%Y %H:%M:%S')"/>
+                            </div>
+                            <div class="col-7 text-right">
+                                <span>Page</span>
+                                <span class="page"/>/
+                                <span class="topage"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>
